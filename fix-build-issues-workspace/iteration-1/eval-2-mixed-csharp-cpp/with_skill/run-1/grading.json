@@ -1,0 +1,37 @@
+{
+  "eval_id": 2,
+  "run": "with_skill",
+  "expectations": [
+    {
+      "text": "Recommends adding 'using System.Runtime.InteropServices' to fix CS0103 (Marshal not found)",
+      "passed": true,
+      "evidence": "Explicit fix: 'using System.Runtime.InteropServices;' with code snippet."
+    },
+    {
+      "text": "Addresses CS0246 for NativeHandle by suggesting an assembly reference or project reference",
+      "passed": true,
+      "evidence": "Gives both using directive options and ProjectReference XML snippet in .csproj."
+    },
+    {
+      "text": "Addresses CS0029 type conversion issue (int to SafeHandle) with a concrete fix suggestion",
+      "passed": true,
+      "evidence": "Concrete fix: 'new SafeFileHandle(new IntPtr(rawHandle), ownsHandle: true)' with before/after code."
+    },
+    {
+      "text": "Addresses C4715 in the C++ NativeCore project (adds missing return path or restructures the function)",
+      "passed": true,
+      "evidence": "Dedicated section for NativeCore C4715 with two code pattern examples showing if/else and switch fixes."
+    },
+    {
+      "text": "Covers both the C# and C++ project failures \u2014 does not focus only on one language",
+      "passed": true,
+      "evidence": "Output has two clearly separated sections: 'Project: ManagedWrapper \u2014 Interop.cs' and 'Project: NativeCore \u2014 NativeCore.cpp'."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

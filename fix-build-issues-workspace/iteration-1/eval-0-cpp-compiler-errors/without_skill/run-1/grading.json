@@ -1,0 +1,37 @@
+{
+  "eval_id": 0,
+  "run": "without_skill",
+  "expectations": [
+    {
+      "text": "Identifies C2065 as an undeclared identifier error and explains that AudioDevice is missing from scope",
+      "passed": true,
+      "evidence": "States: 'AudioEngine.cpp includes AudioEngine.h but uses the AudioDevice type, which is defined in AudioDevice.h. Since AudioDevice.h is never included...'"
+    },
+    {
+      "text": "Recommends adding #include \"AudioDevice.h\" (or equivalent header) to fix the undeclared identifier errors",
+      "passed": true,
+      "evidence": "Shows both Option A (include in .cpp) and Option B (include in .h) with code examples."
+    },
+    {
+      "text": "Identifies C2440 as a type conversion error (int to AudioBuffer*)",
+      "passed": true,
+      "evidence": "Section: 'Error 2: Cannot Convert int to AudioBuffer * (Line 82)' with correct analysis."
+    },
+    {
+      "text": "Suggests reinterpret_cast or correcting the type assignment for the C2440 error",
+      "passed": true,
+      "evidence": "Shows nullptr fix and reinterpret_cast option with code examples."
+    },
+    {
+      "text": "Presents a structured error summary listing all distinct error codes before proposing fixes",
+      "passed": false,
+      "evidence": "Jumps straight into per-error sections. No upfront structured summary block listing all error codes together before analysis begins."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 1,
+    "total": 5,
+    "pass_rate": 0.8
+  }
+}

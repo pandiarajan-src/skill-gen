@@ -1,0 +1,37 @@
+{
+  "eval_id": 1,
+  "run": "with_skill",
+  "expectations": [
+    {
+      "text": "Identifies C2039 as a method-not-found error (SendPacketAsync does not exist in NetworkLib::Client)",
+      "passed": true,
+      "evidence": "Error 1: 'SendPacketAsync does not exist on NetworkLib::Client. This is a compiler error indicating an API mismatch.'"
+    },
+    {
+      "text": "Identifies LNK2019 as an unresolved external symbol for Connect() and links it to a missing implementation",
+      "passed": true,
+      "evidence": "Error 2: 'AppCore.cpp calls client.Connect(host) which is declared in NetworkLib::Client but has no compiled definition linked'. Correctly lists two sub-checks: missing lib reference or missing implementation."
+    },
+    {
+      "text": "Recognizes LNK1120 as a consequence of the LNK2019 error (not a separate independent root cause)",
+      "passed": true,
+      "evidence": "Error 3: 'This is a fatal linker error that is a direct consequence of LNK2019 above. It will be resolved automatically once the LNK2019 error is fixed. No separate fix needed.'"
+    },
+    {
+      "text": "Addresses the C4715 warning (not all control paths return a value) in addition to errors",
+      "passed": true,
+      "evidence": "Dedicated section for C4715 with code examples for fixing missing return paths."
+    },
+    {
+      "text": "Fixes errors before warnings (prioritizes C2039/LNK2019 over C4715)",
+      "passed": true,
+      "evidence": "Explicit priority order at the end: 'Fix C2039 first, then LNK2019, then C4715, then rebuild.'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

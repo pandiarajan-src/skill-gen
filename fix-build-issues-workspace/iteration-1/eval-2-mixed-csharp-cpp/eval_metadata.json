@@ -1,0 +1,32 @@
+{
+  "eval_id": 2,
+  "eval_name": "mixed-csharp-cpp",
+  "prompt": "Mixed solution: C# ManagedWrapper with CS0246/CS0103/CS0029, and C++ NativeCore with C4715 treated as error",
+  "assertions": [
+    {
+      "text": "Recommends adding 'using System.Runtime.InteropServices' to fix CS0103 (Marshal not found)",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Addresses CS0246 for NativeHandle by suggesting an assembly reference or project reference",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Addresses CS0029 type conversion issue (int to SafeHandle) with a concrete fix suggestion",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Addresses C4715 in the C++ NativeCore project (adds missing return path or restructures the function)",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Covers both the C# and C++ project failures — does not focus only on one language",
+      "passed": false,
+      "evidence": ""
+    }
+  ]
+}

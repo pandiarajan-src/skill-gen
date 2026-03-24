@@ -1,0 +1,44 @@
+{
+  "skill_name": "fix-build-issues",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "My C++ solution build is failing. Here's the content of build_output.txt:\n\n```\nBuild started...\n1>------ Build started: Project: AudioEngine, Configuration: Release x64 ------\n1>AudioEngine.cpp\n1>C:\\Repos\\MyApp\\AudioEngine\\src\\AudioEngine.cpp(45): error C2065: 'AudioDevice': undeclared identifier\n1>C:\\Repos\\MyApp\\AudioEngine\\src\\AudioEngine.cpp(45): error C2065: 'device': undeclared identifier\n1>C:\\Repos\\MyApp\\AudioEngine\\src\\AudioEngine.cpp(46): error C2065: 'device': undeclared identifier\n1>C:\\Repos\\MyApp\\AudioEngine\\src\\AudioEngine.cpp(82): error C2440: 'initializing': cannot convert from 'int' to 'AudioBuffer *'\n1>C:\\Repos\\MyApp\\AudioEngine\\src\\AudioEngine.cpp(82): note: Conversion from integral type to pointer type requires reinterpret_cast, C-style cast or function-style cast\n1>Done Building Project \"C:\\Repos\\MyApp\\AudioEngine\\AudioEngine.vcxproj\" -- FAILED.\n\n========== Build: 0 succeeded, 1 failed, 0 up-to-date, 0 skipped ==========\n```\n\nThe AudioEngine.cpp file includes AudioEngine.h but AudioDevice is defined in AudioDevice.h. Fix the build errors.",
+      "expected_output": "Identifies C2065 as missing include for AudioDevice.h, and C2440 as int-to-pointer type mismatch needing reinterpret_cast or type fix. Structured summary of errors before fixes.",
+      "files": [],
+      "assertions": [
+        {"text": "Identifies C2065 as an undeclared identifier error and explains that AudioDevice is missing from scope"},
+        {"text": "Recommends adding #include \"AudioDevice.h\" (or equivalent header) to fix the undeclared identifier errors"},
+        {"text": "Identifies C2440 as a type conversion error (int to AudioBuffer*)"},
+        {"text": "Suggests reinterpret_cast or correcting the type assignment for the C2440 error"},
+        {"text": "Presents a structured error summary listing all distinct error codes before proposing fixes"}
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "I ran the build script: .\\bin\\xbuild.bat -x64 -release and saved the output to build_output.txt. Here's what it contains:\n\n```\nxbuild.bat: Building solution MyApp.sln (Release|x64)\n\nMicrosoft (R) Build Engine version 17.8.3\n\n2>------ Build started: Project: NetworkLib, Configuration: Release x64 ------\n2>   Creating library C:\\Repos\\MyApp\\x64\\Release\\NetworkLib.lib and object C:\\Repos\\MyApp\\x64\\Release\\NetworkLib.exp\n3>------ Build started: Project: AppCore, Configuration: Release x64 ------\n3>AppCore.cpp\n3>C:\\Repos\\MyApp\\AppCore\\AppCore.cpp(112): warning C4715: 'AppCore::GetStatus': not all control paths return a value\n3>AppCore.cpp(201): error C2039: 'SendPacketAsync': is not a member of 'NetworkLib::Client'\n3>AppCore.cpp(201): note: see declaration of 'NetworkLib::Client'\n3>AppCore.cpp(215): error LNK2019: unresolved external symbol \"public: void __cdecl NetworkLib::Client::Connect(class std::basic_string<char>)\" (?Connect@Client@NetworkLib@@QEAAXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z) referenced in function \"public: bool __cdecl AppCore::Init(void)\" (?Init@AppCore@@QEAA_NXZ)\n3>C:\\Repos\\MyApp\\x64\\Release\\AppCore.exe : fatal error LNK1120: 1 unresolved externals\n3>Done Building Project \"C:\\Repos\\MyApp\\AppCore\\AppCore.vcxproj\" -- FAILED.\n\n========== Build: 1 succeeded, 1 failed, 0 up-to-date, 0 skipped ==========\n```\n\nPlease fix all errors and warnings.",
+      "expected_output": "Identifies C2039 (SendPacketAsync missing), LNK2019 (Connect not implemented/linked), LNK1120 (consequence of LNK2019), and C4715 warning. Fixes errors before warning.",
+      "files": [],
+      "assertions": [
+        {"text": "Identifies C2039 as a method-not-found error (SendPacketAsync does not exist in NetworkLib::Client)"},
+        {"text": "Identifies LNK2019 as an unresolved external symbol for Connect() and links it to a missing implementation"},
+        {"text": "Recognizes LNK1120 as a consequence of the LNK2019 error (not a separate independent root cause)"},
+        {"text": "Addresses the C4715 warning (not all control paths return a value) in addition to errors"},
+        {"text": "Fixes errors before warnings (prioritizes C2039/LNK2019 over C4715)"}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My solution has both C# and C++ projects and nothing is building. build_output.txt contains:\n\n```\nBuild started 3/21/2025 10:14:02 AM.\n1>------ Build started: Project: ManagedWrapper, Configuration: Debug x64 ------\n1>C:\\Repos\\MyApp\\ManagedWrapper\\Interop.cs(23): error CS0246: The type or namespace name 'NativeHandle' could not be found (are you missing a using directive or an assembly reference?)\n1>C:\\Repos\\MyApp\\ManagedWrapper\\Interop.cs(31): error CS0103: The name 'Marshal' does not exist in the current context\n1>C:\\Repos\\MyApp\\ManagedWrapper\\Interop.cs(45): error CS0029: Cannot implicitly convert type 'int' to 'SafeHandle'\n1>Done Building Project \"C:\\Repos\\MyApp\\ManagedWrapper\\ManagedWrapper.csproj\" -- FAILED.\n2>------ Build started: Project: NativeCore, Configuration: Debug x64 ------\n2>pch.h\n2>NativeCore.cpp\n2>C:\\Repos\\MyApp\\NativeCore\\src\\NativeCore.cpp(88): error C4715: 'NativeCore::Query': not all control paths return a value  [treated as error]\n2>Done Building Project \"C:\\Repos\\MyApp\\NativeCore\\NativeCore.vcxproj\" -- FAILED.\n\n========== Build: 0 succeeded, 2 failed, 0 up-to-date, 0 skipped ==========\n```\n\nFix all issues across both projects.",
+      "expected_output": "Covers both C# (CS0246 NativeHandle reference, CS0103 Marshal/using directive, CS0029 SafeHandle conversion) and C++ (C4715 return path). Handles both languages.",
+      "files": [],
+      "assertions": [
+        {"text": "Recommends adding 'using System.Runtime.InteropServices' to fix CS0103 (Marshal not found)"},
+        {"text": "Addresses CS0246 for NativeHandle by suggesting an assembly reference or project reference"},
+        {"text": "Addresses CS0029 type conversion issue (int to SafeHandle) with a concrete fix suggestion"},
+        {"text": "Addresses C4715 in the C++ NativeCore project (adds missing return path or restructures the function)"},
+        {"text": "Covers both the C# and C++ project failures — does not focus only on one language"}
+      ]
+    }
+  ]
+}

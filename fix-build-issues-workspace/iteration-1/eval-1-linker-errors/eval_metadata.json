@@ -1,0 +1,32 @@
+{
+  "eval_id": 1,
+  "eval_name": "linker-errors-xbuild",
+  "prompt": "xbuild.bat output with C2039 method-not-found, LNK2019 unresolved external, LNK1120 fatal linker error, and C4715 warning",
+  "assertions": [
+    {
+      "text": "Identifies C2039 as a method-not-found error (SendPacketAsync does not exist in NetworkLib::Client)",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Identifies LNK2019 as an unresolved external symbol for Connect() and links it to a missing implementation",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Recognizes LNK1120 as a consequence of the LNK2019 error (not a separate independent root cause)",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Addresses the C4715 warning (not all control paths return a value) in addition to errors",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Fixes errors before warnings (prioritizes C2039/LNK2019 over C4715)",
+      "passed": false,
+      "evidence": ""
+    }
+  ]
+}

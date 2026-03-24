@@ -1,0 +1,32 @@
+{
+  "eval_id": 0,
+  "eval_name": "cpp-compiler-errors",
+  "prompt": "C++ build failure with C2065 undeclared identifier and C2440 type conversion error in AudioEngine project",
+  "assertions": [
+    {
+      "text": "Identifies C2065 as an undeclared identifier error and explains that AudioDevice is missing from scope",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Recommends adding #include \"AudioDevice.h\" (or equivalent header) to fix the undeclared identifier errors",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Identifies C2440 as a type conversion error (int to AudioBuffer*)",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Suggests reinterpret_cast or correcting the type assignment for the C2440 error",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Presents a structured error summary listing all distinct error codes before proposing fixes",
+      "passed": false,
+      "evidence": ""
+    }
+  ]
+}

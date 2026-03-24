@@ -1,0 +1,323 @@
+{
+  "metadata": {
+    "skill_name": "fix-build-issues",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-03-23T17:06:31Z",
+    "evals_run": [
+      0,
+      1,
+      2
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 0,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 34.5,
+        "tokens": 13333,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Identifies C2065 as an undeclared identifier error and explains that AudioDevice is missing from scope",
+          "passed": true,
+          "evidence": "Clearly states: 'AudioEngine.cpp includes AudioEngine.h but does not include AudioDevice.h. The type AudioDevice is defined in AudioDevice.h.'"
+        },
+        {
+          "text": "Recommends adding #include \"AudioDevice.h\" (or equivalent header) to fix the undeclared identifier errors",
+          "passed": true,
+          "evidence": "Explicit fix: 'Add #include \"AudioDevice.h\" to AudioEngine.cpp' with code snippet."
+        },
+        {
+          "text": "Identifies C2440 as a type conversion error (int to AudioBuffer*)",
+          "passed": true,
+          "evidence": "Section header: 'C2440 \u2014 Cannot convert from int to AudioBuffer * (line 82)'"
+        },
+        {
+          "text": "Suggests reinterpret_cast or correcting the type assignment for the C2440 error",
+          "passed": true,
+          "evidence": "Mentions both 'AudioBuffer* buf = nullptr' and 'reinterpret_cast<AudioBuffer*>(someIntAddress)' with explanation of when each applies."
+        },
+        {
+          "text": "Presents a structured error summary listing all distinct error codes before proposing fixes",
+          "passed": true,
+          "evidence": "Output starts with a formatted ERRORS block listing all 4 error instances before any analysis."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 52.8,
+        "tokens": 14192,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Identifies C2039 as a method-not-found error (SendPacketAsync does not exist in NetworkLib::Client)",
+          "passed": true,
+          "evidence": "Error 1: 'SendPacketAsync does not exist on NetworkLib::Client. This is a compiler error indicating an API mismatch.'"
+        },
+        {
+          "text": "Identifies LNK2019 as an unresolved external symbol for Connect() and links it to a missing implementation",
+          "passed": true,
+          "evidence": "Error 2: 'AppCore.cpp calls client.Connect(host) which is declared in NetworkLib::Client but has no compiled definition linked'. Correctly lists two sub-checks: missing lib reference or missing implementation."
+        },
+        {
+          "text": "Recognizes LNK1120 as a consequence of the LNK2019 error (not a separate independent root cause)",
+          "passed": true,
+          "evidence": "Error 3: 'This is a fatal linker error that is a direct consequence of LNK2019 above. It will be resolved automatically once the LNK2019 error is fixed. No separate fix needed.'"
+        },
+        {
+          "text": "Addresses the C4715 warning (not all control paths return a value) in addition to errors",
+          "passed": true,
+          "evidence": "Dedicated section for C4715 with code examples for fixing missing return paths."
+        },
+        {
+          "text": "Fixes errors before warnings (prioritizes C2039/LNK2019 over C4715)",
+          "passed": true,
+          "evidence": "Explicit priority order at the end: 'Fix C2039 first, then LNK2019, then C4715, then rebuild.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 50.9,
+        "tokens": 14086,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recommends adding 'using System.Runtime.InteropServices' to fix CS0103 (Marshal not found)",
+          "passed": true,
+          "evidence": "Explicit fix: 'using System.Runtime.InteropServices;' with code snippet."
+        },
+        {
+          "text": "Addresses CS0246 for NativeHandle by suggesting an assembly reference or project reference",
+          "passed": true,
+          "evidence": "Gives both using directive options and ProjectReference XML snippet in .csproj."
+        },
+        {
+          "text": "Addresses CS0029 type conversion issue (int to SafeHandle) with a concrete fix suggestion",
+          "passed": true,
+          "evidence": "Concrete fix: 'new SafeFileHandle(new IntPtr(rawHandle), ownsHandle: true)' with before/after code."
+        },
+        {
+          "text": "Addresses C4715 in the C++ NativeCore project (adds missing return path or restructures the function)",
+          "passed": true,
+          "evidence": "Dedicated section for NativeCore C4715 with two code pattern examples showing if/else and switch fixes."
+        },
+        {
+          "text": "Covers both the C# and C++ project failures \u2014 does not focus only on one language",
+          "passed": true,
+          "evidence": "Output has two clearly separated sections: 'Project: ManagedWrapper \u2014 Interop.cs' and 'Project: NativeCore \u2014 NativeCore.cpp'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 0,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 29.3,
+        "tokens": 10439,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Identifies C2065 as an undeclared identifier error and explains that AudioDevice is missing from scope",
+          "passed": true,
+          "evidence": "States: 'AudioEngine.cpp includes AudioEngine.h but uses the AudioDevice type, which is defined in AudioDevice.h. Since AudioDevice.h is never included...'"
+        },
+        {
+          "text": "Recommends adding #include \"AudioDevice.h\" (or equivalent header) to fix the undeclared identifier errors",
+          "passed": true,
+          "evidence": "Shows both Option A (include in .cpp) and Option B (include in .h) with code examples."
+        },
+        {
+          "text": "Identifies C2440 as a type conversion error (int to AudioBuffer*)",
+          "passed": true,
+          "evidence": "Section: 'Error 2: Cannot Convert int to AudioBuffer * (Line 82)' with correct analysis."
+        },
+        {
+          "text": "Suggests reinterpret_cast or correcting the type assignment for the C2440 error",
+          "passed": true,
+          "evidence": "Shows nullptr fix and reinterpret_cast option with code examples."
+        },
+        {
+          "text": "Presents a structured error summary listing all distinct error codes before proposing fixes",
+          "passed": false,
+          "evidence": "Jumps straight into per-error sections. No upfront structured summary block listing all error codes together before analysis begins."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 43.9,
+        "tokens": 11372,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Identifies C2039 as a method-not-found error (SendPacketAsync does not exist in NetworkLib::Client)",
+          "passed": true,
+          "evidence": "Issue 2: 'AppCore.cpp calls NetworkLib::Client::SendPacketAsync(...), but this method does not exist in the NetworkLib::Client class declaration.'"
+        },
+        {
+          "text": "Identifies LNK2019 as an unresolved external symbol for Connect() and links it to a missing implementation",
+          "passed": true,
+          "evidence": "Issue 3: Correctly describes LNK2019 as missing implementation/export and lists multiple root causes including missing lib, conditional compilation, stale build."
+        },
+        {
+          "text": "Recognizes LNK1120 as a consequence of the LNK2019 error (not a separate independent root cause)",
+          "passed": true,
+          "evidence": "Issue 4: 'This is a downstream consequence of error LNK2019. Fixing LNK2019 (issue #3 above) will resolve this fatal error automatically.'"
+        },
+        {
+          "text": "Addresses the C4715 warning (not all control paths return a value) in addition to errors",
+          "passed": true,
+          "evidence": "Issue 1 is C4715 with full fix explanation."
+        },
+        {
+          "text": "Fixes errors before warnings (prioritizes C2039/LNK2019 over C4715)",
+          "passed": true,
+          "evidence": "Fix Priority Order table lists C2039 as priority 1, LNK2019 as 2, LNK1120 as 3, C4715 as 4. However, C4715 was presented first in the narrative (presentation order differs from stated fix priority)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 36.9,
+        "tokens": 10958,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recommends adding 'using System.Runtime.InteropServices' to fix CS0103 (Marshal not found)",
+          "passed": true,
+          "evidence": "Error 2: 'using System.Runtime.InteropServices;' explicitly recommended."
+        },
+        {
+          "text": "Addresses CS0246 for NativeHandle by suggesting an assembly reference or project reference",
+          "passed": true,
+          "evidence": "Error 1: Suggests both 'using MyApp.NativeTypes' and ProjectReference XML in .csproj."
+        },
+        {
+          "text": "Addresses CS0029 type conversion issue (int to SafeHandle) with a concrete fix suggestion",
+          "passed": true,
+          "evidence": "Error 3: 'new SafeFileHandle((IntPtr)someNativeFunction(), ownsHandle: true)' with before/after code."
+        },
+        {
+          "text": "Addresses C4715 in the C++ NativeCore project (adds missing return path or restructures the function)",
+          "passed": true,
+          "evidence": "Project 2 NativeCore section with if/else and switch code patterns."
+        },
+        {
+          "text": "Covers both the C# and C++ project failures \u2014 does not focus only on one language",
+          "passed": true,
+          "evidence": "'Project 1: ManagedWrapper (C#)' and 'Project 2: NativeCore (C++)' both covered."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 46.0667,
+        "stddev": 10.062,
+        "min": 34.5,
+        "max": 52.8
+      },
+      "tokens": {
+        "mean": 13870.3333,
+        "stddev": 468.3528,
+        "min": 13333,
+        "max": 14192
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.9333,
+        "stddev": 0.1155,
+        "min": 0.8,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 36.7,
+        "stddev": 7.3021,
+        "min": 29.3,
+        "max": 43.9
+      },
+      "tokens": {
+        "mean": 10923.0,
+        "stddev": 467.4837,
+        "min": 10439,
+        "max": 11372
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.07",
+      "time_seconds": "+9.4",
+      "tokens": "+2947"
+    }
+  },
+  "notes": []
+}
